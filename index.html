@@ -201,7 +201,6 @@ function makeNeb(){
  }
  x.putImageData(im,0,0);neb=c;
 }
-makeNeb();
 let lastF=0,NB=null;
 function noiseBuf(){if(!NB){NB=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NB}
 function driveCurve(){if(P.drive<.02)return null;const k=1+P.drive*14,n=512,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=Math.tanh(k*x)/Math.tanh(k)}return c}
@@ -345,7 +344,7 @@ function frame(now){
     voices.forEach(v=>{if(Math.random()<0.05+Math.min(v.speed,3)*0.03)spawn(v,1)});
   }
   const tt=now/1000;
-  if(neb){g2.globalAlpha=.6+level*.35;g2.imageSmoothingEnabled=true;g2.drawImage(neb,-W*.06+Math.sin(tt*.03)*W*.025,-H*.06+Math.cos(tt*.022)*H*.025,W*1.12,H*1.12)}
+  if(!neb)makeNeb();if(neb){g2.globalAlpha=.6+level*.35;g2.imageSmoothingEnabled=true;g2.drawImage(neb,-W*.06+Math.sin(tt*.03)*W*.025,-H*.06+Math.cos(tt*.022)*H*.025,W*1.12,H*1.12)}
   for(const b of bg){
     const tw=.35+.35*Math.sin(tt*b.sp+b.p)+level*.6;
     g2.globalAlpha=Math.max(0,Math.min(1,tw*.8));
